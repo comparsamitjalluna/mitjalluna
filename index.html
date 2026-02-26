@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Mitja Lluna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fondo-rojo: #b30000;
+            --negro: #1a1a1a;
+            --dorado: #d4af37;
+            --blanco: #ffffff;
+            --fuente-titulos: 'Cinzel', serif;
+            --fuente-texto: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--fuente-texto);
+            margin: 0;
+            padding-bottom: 80px;
+            background-color: var(--fondo-rojo);
+            color: var(--blanco);
+        }
+
+        header {
+            background-color: var(--negro);
+            color: var(--dorado);
+            text-align: center;
+            padding: 25px 10px;
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        h1, h2 { font-family: var(--fuente-titulos); text-transform: uppercase; margin: 5px 0; }
+
+        .logo-img {
+            width: 100px;
+            height: auto;
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            background-color: white;
+            margin-bottom: 10px;
+        }
+
+        .section { display: none; padding: 15px; animation: fadeIn 0.4s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card {
+            background: var(--blanco);
+            color: #222;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-top: 5px solid var(--dorado);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* BOTÓN WHATSAPP */
+        .btn-whatsapp {
+            position: fixed;
+            bottom: 95px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 100;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--negro);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 2px solid var(--dorado);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--dorado);
+            font-family: var(--fuente-titulos);
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Escudo" class="logo-img">
+    <h1>La Mitja Lluna</h1>
+</header>
+
+<a href="https://wa.me/34627412904" class="btn-whatsapp">💬</a>
+
+<section id="inicio" class="section active">
+    <div class="card">
+        <h2 style="color: var(--fondo-rojo)">Benvinguts</h2>
+        <p>¡Disfruta de la fiesta con la App oficial de la comparsa!</p>
+    </div>
+</section>
+
+<section id="eventos" class="section">
+    <h2 style="text-align:center;">📅 Calendario</h2>
+    <div class="card"><strong> Presentación capitanías :</strong> 28 de marzo del 2026 </div>
+    <div class="card"><strong>Mig any:</strong> 10 de abril del 2026, talleres para niños de 18.00 a 20.00 </div>
+</section>
+
+<section id="noticias" class="section">
+    <h2 style="text-align:center;">🔔 Avisos</h2>
+    <div class="card">Aquí puedes poner noticias para los socios.</div>
+</section>
+
+<section id="encuesta" class="section">
+    <h2 style="text-align:center;">🗳️ Votaciones</h2>
+    <div id="caja-voto" class="card">
+        <p>¿Qué opinas de la nueva App?</p>
+        <button onclick="votar('Me gusta')" style="width:100%; margin-bottom:10px; padding:10px;">Me gusta</button>
+        <button onclick="votar('Puede mejorar')" style="width:100%; padding:10px;">Puede mejorar</button>
+    </div>
+</section>
+
+<nav>
+    <button onclick="ver('inicio')">🏠<br>INICIO</button>
+    <button onclick="ver('eventos')">📅<br>AGENDA</button>
+    <button onclick="ver('noticias')">🔔<br>AVISOS</button>
+    <button onclick="ver('encuesta')">🗳️<br>VOTAR</button>
+</nav>
+
+<script>
+    function ver(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+    function votar(op) {
+        alert("¡Gracias por tu voto: " + op + "!");
+    }
+</script>
+
+</body>
+</html>
